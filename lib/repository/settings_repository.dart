@@ -9,6 +9,7 @@ class SettingRepository {
 
   Future<bool> getSettings() async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+
     return sharedPreferences.getBool(themeKey) ?? false;
   }
 }

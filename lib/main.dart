@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'UI/mytheme.dart';
-import 'ViewModel/home.dart';
+import 'UI/home.dart';
+import 'ViewModel/setting_view_model.dart';
 
 void main() {
   runApp(MyTD2App());
@@ -11,7 +13,24 @@ class MyTD2App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = MyTheme.dark();
-    return MaterialApp(theme: theme, title: 'TD2', home: Home());
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) {
+            SettingViewModel svm = SettingViewModel();
+            return svm;
+          },
+        ),
+      ],
+      child: Consumer<SettingViewModel>(
+        builder: (context, SettingViewModel notifier, child) {
+          return MaterialApp(
+            title: 'TD3',
+            theme: notifier.isDark ? MyTheme.dark() : MyTheme.light(),
+            home: const Home(),
+          );
+        },
+      ),
+    );
   }
 }
